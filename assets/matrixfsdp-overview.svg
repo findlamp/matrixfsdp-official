@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 224" role="img" aria-labelledby="title desc">
+  <title id="title">Matrix optimizer placement under ZeRO-3</title>
+  <desc id="desc">
+    Equal-sharded ZeRO-3 preserves memory but communicates during the optimizer step.
+    ZeRO-1 owner placement avoids optimizer communication but keeps full parameters resident.
+    MatrixFSDP provides both ZeRO-3 memory and a communication-free optimizer step.
+  </desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#30363d"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="222" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+  <line x1="400" y1="18" x2="400" y2="206" stroke="#d8dee4"/>
+  <line x1="800" y1="18" x2="800" y2="206" stroke="#d8dee4"/>
+
+  <!-- Equal-sharded ZeRO-3 -->
+  <rect x="20" y="11" width="360" height="4" rx="2" fill="#d93025"/>
+  <text x="200" y="38" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#1f2328">
+    (a) Equal-sharded ZeRO-3
+  </text>
+  <text x="200" y="60" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" fill="#656d76">
+    reconstruct during optimizer step
+  </text>
+  <rect x="20" y="78" width="150" height="48" rx="5" fill="#f6f8fa" stroke="#656d76" stroke-width="1.5"/>
+  <text x="95" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" fill="#1f2328">
+    sharded <tspan font-style="italic">G</tspan>
+  </text>
+  <line x1="180" y1="102" x2="204" y2="102" stroke="#30363d" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="214" y="78" width="166" height="48" rx="5" fill="#fdecec" stroke="#d93025" stroke-width="1.5"/>
+  <text x="297" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="16" fill="#8c1d18">
+    distributed NS / gather
+  </text>
+  <rect x="20" y="154" width="176" height="40" rx="5" fill="#edf7ee" stroke="#5e9f6d" stroke-width="1.5"/>
+  <text x="108" y="180" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#245b31">
+    ZeRO-3 memory &#10003;
+  </text>
+  <rect x="204" y="154" width="176" height="40" rx="5" fill="#fdecec" stroke="#d93025" stroke-width="1.5"/>
+  <text x="292" y="180" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#a12620">
+    0 opt-step comm. &#10005;
+  </text>
+
+  <!-- ZeRO-1 owner placement -->
+  <rect x="420" y="11" width="360" height="4" rx="2" fill="#c56a11"/>
+  <text x="600" y="38" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="700" fill="#1f2328">
+    (b) ZeRO-1 owners
+  </text>
+  <text x="600" y="60" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" fill="#656d76">
+    full parameters resident
+  </text>
+  <rect x="420" y="78" width="160" height="48" rx="5" fill="#fff3e6" stroke="#c56a11" stroke-width="1.5"/>
+  <text x="500" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" fill="#713b0b">
+    full parameters
+  </text>
+  <line x1="590" y1="102" x2="614" y2="102" stroke="#30363d" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="624" y="78" width="156" height="48" rx="5" fill="#f6f8fa" stroke="#656d76" stroke-width="1.5"/>
+  <text x="702" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" fill="#1f2328">
+    local NS
+  </text>
+  <rect x="420" y="154" width="176" height="40" rx="5" fill="#edf7ee" stroke="#5e9f6d" stroke-width="1.5"/>
+  <text x="508" y="180" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#245b31">
+    0 opt-step comm. &#10003;
+  </text>
+  <rect x="604" y="154" width="176" height="40" rx="5" fill="#fdecec" stroke="#d93025" stroke-width="1.5"/>
+  <text x="692" y="180" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#a12620">
+    ZeRO-3 memory &#10005;
+  </text>
+
+  <!-- MatrixFSDP -->
+  <rect x="820" y="11" width="360" height="4" rx="2" fill="#1a8f45"/>
+  <text x="1000" y="38" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="20" font-weight="750" fill="#116329">
+    (c) MatrixFSDP
+  </text>
+  <text x="1000" y="60" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="14" fill="#3d6f4a">
+    owners inside ZeRO-3
+  </text>
+  <rect x="820" y="78" width="160" height="48" rx="5" fill="#dff6e5" stroke="#1a8f45" stroke-width="2"/>
+  <text x="900" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" font-weight="600" fill="#116329">
+    full <tspan font-style="italic">G</tspan> at owner
+  </text>
+  <line x1="990" y1="102" x2="1014" y2="102" stroke="#176f38" stroke-width="2.25" marker-end="url(#arrow)"/>
+  <rect x="1024" y="78" width="156" height="48" rx="5" fill="#eef9f1" stroke="#398b52" stroke-width="1.5"/>
+  <text x="1102" y="108" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="17" fill="#184d28">
+    local NS
+  </text>
+  <rect x="820" y="154" width="176" height="40" rx="5" fill="#d9f7df" stroke="#1a8f45" stroke-width="2"/>
+  <text x="908" y="180" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#116329">
+    0 opt-step comm. &#10003;
+  </text>
+  <rect x="1004" y="154" width="176" height="40" rx="5" fill="#d9f7df" stroke="#1a8f45" stroke-width="2"/>
+  <text x="1092" y="180" text-anchor="middle" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#116329">
+    ZeRO-3 memory &#10003;
+  </text>
+</svg>

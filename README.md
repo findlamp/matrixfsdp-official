@@ -36,20 +36,7 @@ optimizer step without giving up ZeRO-3-scale parameter memory.
 
 ## Why MatrixFSDP?
 
-```mermaid
-flowchart LR
-    subgraph Equal["Conventional equal-sharded integration"]
-        A1["Sharded matrix gradient"] --> A2["Reconstruct full matrix"]
-        A2 --> A3["Matrix optimizer"]
-        A3 --> A4["Redistribute update"]
-    end
-
-    subgraph Owner["MatrixFSDP owner placement"]
-        B1["Backward reduction"] --> B2["Full gradient at owner"]
-        B2 --> B3["Local matrix optimizer"]
-        B3 --> B4["No optimizer-step matrix collective"]
-    end
-```
+![Comparison of equal-sharded ZeRO-3, ZeRO-1 owner placement, and MatrixFSDP](assets/matrixfsdp-overview.svg)
 
 The runtime provides the pieces needed to make this uneven placement practical:
 
