@@ -8,7 +8,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "matrix-fsdp"
 version = "0.1.0"
-description = "An FSDP2-like runtime for MatrixShard layouts"
+description = "Communication-free matrix optimizers under ZeRO-3 parameter sharding"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "Apache-2.0"}
@@ -50,6 +50,8 @@ dev = [
 [project.urls]
 Homepage = "https://github.com/findlamp/matrixfsdp-official"
 Repository = "https://github.com/findlamp/matrixfsdp-official"
+Paper = "https://arxiv.org/abs/2607.05895"
+Issues = "https://github.com/findlamp/matrixfsdp-official/issues"
 
 [tool.setuptools.packages.find]
 include = ["matrix_fsdp", "matrix_fsdp.*"]

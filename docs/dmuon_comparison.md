@@ -90,7 +90,7 @@ results/dmuon_compare_8node_dmuon_native.jsonl
 If any system OOMs at 25.8B, rerun all three 8-node systems with `LAYERS=64`.
 Results from different model sizes must never be compared.
 
-## Producing the paper table
+## Producing a LaTeX results table
 
 After all seven logs are complete, run:
 
@@ -104,12 +104,12 @@ python scripts/prepare_dmuon_comparison.py \
 The generator validates the topology, model and optimizer configuration,
 software versions, DMuon commit and backend, routing coverage, three complete
 repetitions, and the correctness smoke result. It then writes
-`paper/dmuon_results.tex`, which `paper/matrixfsdp.tex` includes conditionally.
-The generated discussion calls differences below 5% performance parity and
-reports larger differences without attributing them to a particular collective
-unless separate profiling supports that explanation.
+`results/dmuon_results.tex`, which can be included from a separate manuscript
+repository. The generated discussion calls differences below 5% performance
+parity and reports larger differences without attributing them to a particular
+collective unless separate profiling supports that explanation.
 
-## Paper claims and guardrails
+## Reporting guardrails
 
 - DMuon does not pad every rank to the largest owner bucket by default. Its
   default path uses per-owner packed broadcasts and reductions.
@@ -131,13 +131,12 @@ unless separate profiling supports that explanation.
 - [x] Launcher modes added in `test/fsdp/launch_mlp.sh`.
 - [x] Strict result validator and LaTeX generator implemented in
   `scripts/prepare_dmuon_comparison.py`.
-- [x] Paper positioning, bandwidth analysis, conditional table hook, related
-  work, and DMuon citation added.
-- [x] Local syntax, generator, and 10-page LaTeX layout checks passed.
+- [x] Comparison positioning, bandwidth analysis, and DMuon citation reviewed.
+- [x] Local syntax and generator checks passed.
 - [ ] Install the pinned DMuon checkout in the GPU job environment.
 - [ ] Run the fp32 correctness smoke test.
 - [ ] Run all six 1-node and 8-node performance jobs.
-- [ ] Generate `paper/dmuon_results.tex` and inspect the measured table.
-- [ ] Recompile and visually verify the final 10-page paper.
+- [ ] Generate `results/dmuon_results.tex` and inspect the measured table.
+- [ ] Import the verified table into the separate manuscript repository.
 
-No DMuon performance number has been inserted into the paper yet.
+No unverified DMuon performance number should be reported from this artifact.

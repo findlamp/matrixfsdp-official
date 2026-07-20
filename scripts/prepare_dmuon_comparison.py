@@ -85,9 +85,9 @@ CONFIG_FIELDS = (
 
 
 def _parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build the paper's DMuon comparison table from JSONL logs.")
+    parser = argparse.ArgumentParser(description="Build the DMuon comparison table from JSONL logs.")
     parser.add_argument("logs", nargs="+", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("paper/dmuon_results.tex"))
+    parser.add_argument("--output", type=Path, default=Path("results/dmuon_results.tex"))
     parser.add_argument("--repeats", type=int, default=3)
     return parser.parse_args()
 

@@ -32,16 +32,6 @@ benchmark_results/
 /results
 /tmp
 
-# LaTeX build products; paper inputs and figures remain tracked.
-/**/*.aux
-/**/*.bbl
-/**/*.blg
-/**/*.fdb_latexmk
-/**/*.fls
-/**/*.out
-/**/*.synctex.gz
-/paper/matrixfsdp.pdf
-
 # checkpoint
 *.checkpoint_dir
 *.distcp

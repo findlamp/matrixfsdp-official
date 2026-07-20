@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare the M3 real-data loss table for the paper PGFPlots figure."""
+"""Prepare the M3 real-data loss table for a PGFPlots figure."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def _read_conv_rows(path: Path) -> dict[str, dict[int, tuple[int, float]]]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--log", default="results/m3_realdata_manualdp_vs_matrix_allreduce_det_10k.txt")
-    parser.add_argument("--out", default="paper/figures/m3_loss_curve_late.dat")
+    parser.add_argument("--out", default="results/m3_loss_curve_late.dat")
     parser.add_argument("--start-step", type=int, default=3000)
     parser.add_argument("--stride", type=int, default=10)
     args = parser.parse_args()
