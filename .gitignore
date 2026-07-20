@@ -1,0 +1,48 @@
+/**/.vscode
+/**/.idea
+/**/__pycache__
+/**/.pytest_cache
+/.venv
+/.coverage
+/htmlcov
+/**/*.pyc
+/**/dist
+/**/build
+/**/*.egg-info
+# compiled extensions (built in-place via setup.py build_ext --inplace)
+/**/*.so
+/**/cmake-build-debug
+/**/cmake-build-release
+/**/CMakeLists.txt
+
+# py code style
+/**/.ruff_cache
+
+# tmp files
+benchmark_results/
+/**/*.pt
+/**/*.pt.*
+/**/*.npy
+/**/*.npy.*
+/**/*.tar.gz
+/**/*.json.gz
+/**/*.log
+/**/.DS_Store
+*_checkpoint_dir
+/results
+/tmp
+
+# LaTeX build products; paper inputs and figures remain tracked.
+/**/*.aux
+/**/*.bbl
+/**/*.blg
+/**/*.fdb_latexmk
+/**/*.fls
+/**/*.out
+/**/*.synctex.gz
+/paper/matrixfsdp.pdf
+
+# checkpoint
+*.checkpoint_dir
+*.distcp
+.metadata

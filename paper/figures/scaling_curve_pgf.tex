@@ -1,0 +1,45 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+
+\pagestyle{empty}
+\special{papersize=252pt,160pt}
+\setlength{\paperwidth}{252pt}
+\setlength{\paperheight}{160pt}
+\setlength{\hoffset}{-1in}
+\setlength{\voffset}{-1in}
+\setlength{\oddsidemargin}{0pt}
+\setlength{\topmargin}{0pt}
+\setlength{\headheight}{0pt}
+\setlength{\headsep}{0pt}
+\setlength{\textwidth}{252pt}
+\setlength{\textheight}{160pt}
+\setlength{\parindent}{0pt}
+
+\newcommand{\sys}{MatrixFSDP}
+
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[
+  width=252pt, height=5.2cm,
+  xlabel={nodes (shard span)}, xtick={1,2,4,8}, xticklabels={1 (8),2 (16),4 (32),8 (64)},
+  ymode=log, ylabel={optimizer-step latency (ms)}, ymin=40, ymax=9000,
+  legend columns=1, legend cell align=left,
+  legend style={at={(0.02,1.03)}, anchor=south west, font=\scriptsize, draw=none, fill=none},
+  grid=both, grid style={gray!15}, tick label style={font=\scriptsize}, label style={font=\small},
+]
+\addplot[mark=*, thick, red!70!black] coordinates {(1,367)(2,1285)(4,3079)(8,5064)};
+\addlegendentry{stock FSDP2-Muon}
+\addplot[mark=square*, thick, blue!60!black] coordinates {(1,87)(2,89)(4,91)(8,93)};
+\addlegendentry{\sys{} (owner-Muon)}
+\node[font=\scriptsize, anchor=north west] at (axis cs:1.05,300) {$4.2\times$};
+\node[font=\scriptsize, anchor=north west] at (axis cs:2.05,900) {$14.5\times$};
+\node[font=\scriptsize, anchor=north west] at (axis cs:4.08,2200) {$34\times$};
+\node[font=\scriptsize, anchor=north east] at (axis cs:7.85,3800) {$54.6\times$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

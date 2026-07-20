@@ -1,0 +1,145 @@
+import tempfile
+import unittest
+
+import torch
+import torch.distributed as dist
+from torch.distributed.device_mesh import DeviceMesh
+
+from matrix_fsdp import MatrixShard, MatrixShardedState
+
+
+class MatrixShardedStateTest(unittest.TestCase):
+    def test_mesh_state_keeps_local_tensor_and_matrix_metadata(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            dist.init_process_group("gloo", init_method=f"file://{tmpdir}/init", rank=0, world_size=1)
+            try:
+                mesh = DeviceMesh("cpu", torch.arange(1))
+                placement = MatrixShard(dims=(0,), local_units=(1,))
+                local_tensor = torch.arange(6, dtype=torch.float32)
+
+                state = MatrixShardedState(
+                    "param",
+                    local_tensor,
+                    mesh=mesh,
+                    placement=placement,
+                    global_shape=(6,),
+                    global_stride=(1,),
+                )
+
+                self.assertFalse(state.uses_dtensor)
+                self.assertIsNone(state.dtensor)
+                self.assertIs(state.fallback_tensor, local_tensor)
+                self.assertTrue(state.has_same_data_ptr(local_tensor))
+                self.assertTrue(state.shares_storage_with(local_tensor))
+                self.assertEqual(state.mesh_metadata["shape"], (1,))
+                self.assertEqual(state.mesh_metadata["shard_mesh_dim"], 0)
+                self.assertIsNone(state.mesh_metadata["replicate_mesh_dim"])
+                metadata = state.as_metadata()
+                self.assertEqual(metadata["name"], "param")
+                self.assertEqual(metadata["matrix_shard"], {"type": "MatrixShard", "dims": (0,), "local_units": (1,)})
+                self.assertIsNone(metadata["dtensor_spec"])
+            finally:
+                dist.destroy_process_group()
+
+    def test_mesh_metadata_is_computed_lazily_and_cached(self):
+        # A fresh grad-state is built every backward per unit; mesh_metadata is
+        # only read on the checkpoint/serialization path, so it must not be
+        # rebuilt eagerly each construction. Guard the lazy-compute + cache.
+        from matrix_fsdp.core.state import _MESH_METADATA_UNCOMPUTED
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            dist.init_process_group("gloo", init_method=f"file://{tmpdir}/init", rank=0, world_size=1)
+            try:
+                mesh = DeviceMesh("cpu", torch.arange(1))
+                state = MatrixShardedState(
+                    "grad",
+                    torch.arange(6, dtype=torch.float32),
+                    mesh=mesh,
+                    placement=MatrixShard(dims=(0,), local_units=(1,)),
+                    global_shape=(6,),
+                    global_stride=(1,),
+                )
+
+                # Not computed at construction.
+                self.assertIs(state._mesh_metadata_cache, _MESH_METADATA_UNCOMPUTED)
+
+                first = state.mesh_metadata
+                self.assertEqual(first["shape"], (1,))
+                # Computed once and cached (same object on re-access).
+                self.assertIsNot(state._mesh_metadata_cache, _MESH_METADATA_UNCOMPUTED)
+                self.assertIs(state.mesh_metadata, first)
+            finally:
+                dist.destroy_process_group()
+
+    def test_mesh_metadata_none_when_mesh_is_none(self):
+        state = MatrixShardedState(
+            "grad",
+            torch.arange(6, dtype=torch.float32),
+            mesh=None,
+            placement=None,
+            global_shape=(6,),
+            global_stride=(1,),
+        )
+        self.assertIsNone(state.mesh_metadata)
+
+    def test_2d_mesh_state_records_replicate_and_shard_mesh_metadata(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            dist.init_process_group("gloo", init_method=f"file://{tmpdir}/init", rank=0, world_size=1)
+            try:
+                mesh = DeviceMesh(
+                    "cpu",
+                    torch.arange(1).reshape(1, 1),
+                    mesh_dim_names=("dp_replicate", "dp_shard"),
+                )
+                placement = MatrixShard(dims=(0,), local_units=(1,))
+                local_tensor = torch.arange(6, dtype=torch.float32)
+
+                state = MatrixShardedState(
+                    "param",
+                    local_tensor,
+                    mesh=mesh,
+                    placement=placement,
+                    global_shape=(6,),
+                    shard_mesh_dim="dp_shard",
+                )
+
+                self.assertFalse(state.uses_dtensor)
+                self.assertIsNone(state.dtensor)
+                self.assertIs(state.fallback_tensor, local_tensor)
+                self.assertEqual(state.mesh_metadata["mesh_dim_names"], ("dp_replicate", "dp_shard"))
+                self.assertEqual(state.mesh_metadata["shard_mesh_dim"], 1)
+                self.assertEqual(state.mesh_metadata["shard_mesh_dim_name"], "dp_shard")
+                self.assertEqual(state.mesh_metadata["replicate_mesh_dim"], 0)
+                self.assertEqual(state.mesh_metadata["replicate_mesh_dim_name"], "dp_replicate")
+                metadata = state.as_metadata()
+                self.assertIsNone(metadata["dtensor_spec"])
+                self.assertEqual(metadata["device_mesh"]["mesh_dim_names"], ("dp_replicate", "dp_shard"))
+                self.assertEqual(
+                    metadata["matrix_shard"],
+                    {"type": "MatrixShard", "dims": (0,), "local_units": (1,)},
+                )
+            finally:
+                dist.destroy_process_group()
+
+    def test_state_without_mesh_keeps_local_tensor_interface(self):
+        local_tensor = torch.arange(4, dtype=torch.float32)
+        placement = MatrixShard(dims=(0,), local_units=(1,))
+
+        state = MatrixShardedState(
+            "param",
+            local_tensor,
+            mesh=None,
+            placement=placement,
+            global_shape=(4,),
+        )
+
+        self.assertFalse(state.uses_dtensor)
+        self.assertIsNone(state.dtensor)
+        self.assertIsNone(state.mesh_metadata)
+        self.assertIs(state.fallback_tensor, local_tensor)
+        self.assertTrue(state.has_same_data_ptr(local_tensor))
+        self.assertIsNone(state.as_metadata()["dtensor_spec"])
+
+
+if __name__ == "__main__":
+    unittest.main()
