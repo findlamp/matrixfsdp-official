@@ -195,14 +195,7 @@ prefetch, buffer, and tracing controls for systems experiments.
 
 - [Introduction and API guide](docs/introduction.md)
 - [Training and checkpoint tutorial](docs/tutorial.md)
-- [Architecture overview](docs/architecture.md)
-- [Placement and core data model](docs/core_design.md)
-- [Global planner](docs/planning_design.md)
-- [Runtime lifecycle and scheduling](docs/runtime_design.md)
-- [Communication kernels](docs/kernels_design.md)
-- [Optimizer integration](docs/optim_design.md)
-- [Checkpoint design](docs/checkpoint_design.md)
-- [Parameter buffer design](docs/param_buffer_design.md)
+- [Multi-node correctness testing](docs/container_multi_node_testing.md)
 - [DMuon comparison protocol](docs/dmuon_comparison.md)
 
 ## Repository Layout
@@ -216,7 +209,7 @@ matrix_fsdp/
   optim/         Muon/AdamW routing and optimizer-state management
   checkpoint/    distributed state dict and cross-world-size resharding
   tools/         planner, runtime, and communication diagnostics
-docs/            design and user documentation
+docs/            user, testing, and reproducibility documentation
 scripts/         build, profiling, and multi-node utilities
 test/fsdp/       unit, distributed, regression, and research benchmarks
 ```

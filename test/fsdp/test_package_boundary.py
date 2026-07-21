@@ -96,20 +96,8 @@ class PackageBoundaryTest(unittest.TestCase):
             "container_multi_node_testing.md",
             "dmuon_comparison.md",
         }
-        design_docs = {
-            "param_buffer_design.md",
-            "deepep_v2_gap_analysis.md",
-            "architecture.md",
-            "core_design.md",
-            "planning_design.md",
-            "runtime_design.md",
-            "kernels_design.md",
-            "optim_design.md",
-            "checkpoint_design.md",
-            "native_finalize_extension.md",
-        }
 
-        self.assertEqual({path.name for path in docs_dir.glob("*.md")}, usage_docs | design_docs)
+        self.assertEqual({path.name for path in docs_dir.glob("*.md")}, usage_docs)
         self.assertIn("MatrixFSDP", (REPO_ROOT / "README.md").read_text())
         introduction_doc = (docs_dir / "introduction.md").read_text()
         tutorial_doc = (docs_dir / "tutorial.md").read_text()
