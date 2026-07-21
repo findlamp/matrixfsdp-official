@@ -11,7 +11,6 @@
 
 [Paper](https://arxiv.org/abs/2607.05895) |
 [Quick Start](#quick-start) |
-[Documentation](#documentation) |
 [Results](#results) |
 [Citation](#citation)
 
@@ -190,13 +189,6 @@ Most integrations need only four entry points:
 
 The lower-level `matrix_fully_shard(...)` API exposes planner, collective,
 prefetch, buffer, and tracing controls for systems experiments.
-
-## Documentation
-
-- [Introduction and API guide](docs/introduction.md)
-- [Training and checkpoint tutorial](docs/tutorial.md)
-- [Multi-node correctness testing](docs/container_multi_node_testing.md)
-- [DMuon comparison protocol](docs/dmuon_comparison.md)
 
 ## Repository Layout
 
