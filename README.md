@@ -1,3 +1,5 @@
+
+
 <div align="center">
 
 # MatrixFSDP
@@ -73,7 +75,7 @@ remains approximately constant.
 | 1 | 8 | 3.2B | 367 ms | 87 ms | 4.2x | 1.37x |
 | 2 | 16 | 6.4B | 1,285 ms | 89 ms | 14.5x | 1.75x |
 | 4 | 32 | 12.9B | 3,079 ms | 91 ms | 34.0x | 2.15x |
-| 8 | 64 | 25.8B | 5,064 ms | 93 ms | 54.6x | 2.01x |
+| 8 | 64 | 25.8B | 5,064 ms | 93 ms | 54.6x | 2.01x.01x |
 
 On 64 GPUs, MatrixFSDP uses 6.3 GB/rank of peak parameter memory for the
 14B-class model and 10.0 GB/rank for the 32B-class model. The full-parameter
@@ -88,6 +90,7 @@ limitations.
 
 - Python 3.11 or newer
 - PyTorch 2.10 or newer
+- NumPy < 2.0
 - CUDA and NCCL for distributed GPU training
 - Linux for the supported multi-GPU runtime path
 
